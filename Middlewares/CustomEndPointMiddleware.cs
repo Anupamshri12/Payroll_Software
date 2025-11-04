@@ -29,7 +29,7 @@ namespace PolicyManagement.Middlewares
                 {
                     {
                         if (permission != null && (permission.ActionMethod == "POST" || permission.ActionMethod == "*") &&
-                            (permission.Resource == "/api/users/leaves/{leaveId}/approve" || permission.Resource == "/api/" || permission.Resource == "*"))
+                            (permission.Resource == "/api/Users/leaves/{leaveId}/approve" || permission.Resource == "/api/" || permission.Resource == "*"))
                         {
                             await _next(context);
                         }
@@ -44,7 +44,7 @@ namespace PolicyManagement.Middlewares
                 {
 
                     if (permission != null && (permission.ActionMethod == "POST" || permission.ActionMethod == "*") &&
-                            (permission.Resource == "/api/users/permissions" || permission.Resource == "/api/" || permission.Resource == "*"))
+                            (permission.Resource == "/api/Users/permissions" || permission.Resource == "/api/" || permission.Resource == "*"))
                     {
                         await _next(context);
                     }
@@ -54,6 +54,19 @@ namespace PolicyManagement.Middlewares
                         throw new Exception("You are not allowed to access this resource");
                     }
 
+                }
+                else if (context.Request.Path.Value.StartsWith("/api/Users/register"))
+                {
+                    if (permission != null && (permission.ActionMethod == "PUT" || permission.ActionMethod == "*") &&
+                            (permission.Resource == "/api/Users/register" || permission.Resource == "/api/" || permission.Resource == "*"))
+                    {
+                        await _next(context);
+                    }
+                    else
+                    {
+                        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                        throw new Exception("You are not allowed to access this resource");
+                    }
                 }
                 else
                 {
