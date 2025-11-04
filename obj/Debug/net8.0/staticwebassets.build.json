@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "iSNCR7j+RGEyCv22vTDPRO7nuoiYANNS8F3gdDo7JwI=",
+  "Source": "PolicyManagement",
+  "BasePath": "_content/PolicyManagement",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
